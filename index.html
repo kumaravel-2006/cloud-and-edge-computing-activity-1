@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cloud App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --sky-top: #3d8bfd;
+      --sky-bottom: #bfe3ff;
+      --cloud: #ffffff;
+      --ink: #14305c;
+      --sun: #ffd45c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sky-top: #0b1736;
+        --sky-bottom: #29477f;
+        --cloud: #e4ecfb;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      padding: 24px;
+      font-family: Fredoka, "Trebuchet MS", sans-serif;
+      text-align: center;
+      background: linear-gradient(var(--sky-top), var(--sky-bottom));
+      color: var(--ink);
+    }
+
+    /* The cloud: a pill shape with two round puffs on top */
+    main {
+      position: relative;
+      width: min(440px, 90vw);
+      margin-top: 90px;
+      padding: 24px 28px 40px;
+      background: var(--cloud);
+      border-radius: 80px;
+      filter: drop-shadow(0 18px 24px rgb(10 30 70 / 0.3));
+    }
+
+    main::before,
+    main::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      background: var(--cloud);
+    }
+
+    main::before {
+      width: 170px;
+      height: 170px;
+      top: -80px;
+      left: 60px;
+    }
+
+    main::after {
+      width: 120px;
+      height: 120px;
+      top: -45px;
+      right: 55px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 20px;
+      font: inherit;
+      border-radius: 999px;
+    }
+
+    input {
+      border: 2px solid #9cc4f5;
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    button {
+      border: 0;
+      background: var(--sun);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.07);
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    #greeting {
+      min-height: 2.5rem;
+      margin: 24px 0 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome to My Cloud App</h1>
+
+    <form id="nameForm">
+      <label for="name">Enter your name</label>
+      <input type="text" id="name" placeholder="Your name" required>
+      <button type="submit">Say hello</button>
+    </form>
+
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', function (event) {
+      event.preventDefault(); // stop the page from reloading
+
+      const name = document.getElementById('name').value.trim();
+
+      // textContent (not innerHTML) keeps the input safe from HTML injection
+      document.getElementById('greeting').textContent = 'Hello, ' + name + '!';
+    });
+  </script>
+</body>
+</html>
